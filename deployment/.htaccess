@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Protect Laravel and repository files from public access.
+    RewriteRule ^(?:\.env|\.git|app|bootstrap|config|database|resources|routes|storage|vendor)(?:/|$) - [F,L,NC]
+
+    # Serve existing public assets directly and route the rest through Laravel.
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
