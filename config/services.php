@@ -4,6 +4,9 @@ return [
 
     'google_calendar' => [
         'credentials' => env('GOOGLE_CALENDAR_CREDENTIALS'),
+        'oauth_credentials' => env('GOOGLE_CALENDAR_OAUTH_CREDENTIALS'),
+        'oauth_token' => env('GOOGLE_CALENDAR_OAUTH_TOKEN'),
+        'oauth_redirect_uri' => env('GOOGLE_CALENDAR_OAUTH_REDIRECT_URI', env('APP_URL').'/google/oauth/callback'),
         'calendar_id' => env('GOOGLE_CALENDAR_ID'),
         'duration' => env('GOOGLE_CALENDAR_DURATION', 30),
     ],

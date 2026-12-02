@@ -1,5 +1,10 @@
 @php
-    $portfolio = file_get_contents('C:\\Users\\JEVM16\\.codex\\attachments\\ae7ac555-298e-4036-9ca2-25b6fbb84102\\Pasted text.txt');
+    $portfolio = file_get_contents(resource_path('views/portfolio-source.html'));
+    $portfolio = str_replace(
+        ['https://wa.link/9naucf/', 'https://wa.link/9naucf'],
+        'https://wa.me/639062258979',
+        $portfolio,
+    );
     $portfolio = str_replace(
         '<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div>',
         '',
@@ -51,6 +56,32 @@ HTML;
         '<span class="">S</span><span class="">M</span><span class="">T</span><span class="">W</span><span class="">T</span><span class="">F</span><span class="">S</span>',
         $portfolio,
     );
+    $faviconTags = '<link rel="icon" type="image/x-icon" href="' . e(asset('favicon.ico')) . '?v=6">' .
+        '<link rel="icon" type="image/png" sizes="32x32" href="' . e(asset('favicon-32x32.png')) . '?v=6">' .
+        '<link rel="icon" type="image/png" sizes="16x16" href="' . e(asset('favicon-16x16.png')) . '?v=6">' .
+        '<link rel="apple-touch-icon" sizes="180x180" href="' . e(asset('apple-touch-icon.png')) . '?v=6">' .
+        '<link rel="manifest" href="' . e(asset('site.webmanifest')) . '?v=6">' .
+        '<meta name="theme-color" content="#111214">';
+    $siteUrl = 'https://jeffreycelestino.com';
+    $shareImage = $siteUrl . '/android-chrome-512x512.png?v=1';
+    $socialTags = '<title>Jeffrey Celestino | JEVM Graphics Design</title>' .
+        '<link rel="canonical" href="' . $siteUrl . '/">' .
+        '<meta name="description" content="Jeffrey Celestino of JEVM Graphics Design creates distinctive branding, marketing graphics, digital design, and video for businesses.">' .
+        '<meta property="og:type" content="website">' .
+        '<meta property="og:url" content="' . $siteUrl . '/">' .
+        '<meta property="og:title" content="Jeffrey Celestino | JEVM Graphics Design">' .
+        '<meta property="og:description" content="Distinctive branding, marketing graphics, digital design, and video for businesses ready to look their best.">' .
+        '<meta property="og:image" content="' . $shareImage . '">' .
+        '<meta property="og:image:secure_url" content="' . $shareImage . '">' .
+        '<meta property="og:image:type" content="image/png">' .
+        '<meta property="og:image:width" content="512">' .
+        '<meta property="og:image:height" content="512">' .
+        '<meta property="og:site_name" content="JEVM Graphics Design">' .
+        '<meta name="twitter:card" content="summary">' .
+        '<meta name="twitter:title" content="Jeffrey Celestino | JEVM Graphics Design">' .
+        '<meta name="twitter:description" content="Distinctive branding, marketing graphics, digital design, and video for businesses ready to look their best.">' .
+        '<meta name="twitter:image" content="' . $shareImage . '">';
+    $portfolio = str_replace('</head>', $socialTags . $faviconTags . '</head>', $portfolio);
     $bookingScript = <<<'JS'
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -188,6 +219,10 @@ JS;
 document.addEventListener('DOMContentLoaded', function () {
     var form = document.getElementById('booking-form');
     if (!form) return;
+    // Remove the source template's prototype submit handler before attaching the real backend flow.
+    var cleanForm = form.cloneNode(true);
+    form.parentNode.replaceChild(cleanForm, form);
+    form = cleanForm;
     form.action = '/schedule-call';
     form.method = 'POST';
     var token = document.createElement('input');

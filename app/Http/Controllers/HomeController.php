@@ -7,12 +7,30 @@ use App\Services\GoogleCalendarService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 
 class HomeController extends Controller
 {
     public function index()
     {
         return view('home');
+    }
+
+    public function googleAuthorize(GoogleCalendarService $calendar)
+    {
+        return redirect()->away($calendar->authorizationUrl());
+    }
+
+    public function googleCallback(Request $request, GoogleCalendarService $calendar)
+    {
+        if ($request->filled('error')) {
+            return response('Google authorization was cancelled: '.$request->string('error'), 400);
+        }
+
+        abort_unless($request->filled('code'), 400, 'Missing Google authorization code.');
+        $calendar->saveAuthorizationCode($request->string('code')->toString());
+
+        return response('Google Calendar connected successfully. You can close this page.');
     }
 
     public function generate(Request $request)
@@ -42,7 +60,12 @@ class HomeController extends Controller
             return response()->json(['message' => 'Calls are available Monday through Friday only.'], 422);
         }
 
-        $meeting = $calendar->createMeeting($data['name'], $data['email'], $data['description'], $start, $data['timezone']);
+        try {
+            $meeting = $calendar->createMeeting($data['name'], $data['email'], $data['description'], $start, $data['timezone']);
+        } catch (\Throwable $exception) {
+            Log::error('Google Meet creation failed', ['message' => $exception->getMessage()]);
+            $meeting = [];
+        }
         $booking = Booking::create([
             ...$data,
             'scheduled_at' => $start->utc(),

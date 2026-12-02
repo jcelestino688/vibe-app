@@ -6,3 +6,5 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::post('/generate', [HomeController::class, 'generate'])->name('generate');
 Route::post('/schedule-call', [HomeController::class, 'scheduleCall'])->name('schedule-call');
+Route::get('/google/oauth/authorize', [HomeController::class, 'googleAuthorize'])->name('google.oauth.authorize');
+Route::get('/google/oauth/callback', [HomeController::class, 'googleCallback'])->name('google.oauth.callback');
