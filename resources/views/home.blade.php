@@ -50,6 +50,43 @@ HTML;
         '<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Lead Graphic Designer</span>' . $toolsUnderDesigner,
         $portfolio,
     );
+    $headerSocialLinksScript = <<<'JS'
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var header = document.querySelector('header');
+    if (!header || header.querySelector('[data-header-social-links]')) return;
+
+    var scheduleLink = Array.from(header.querySelectorAll('a')).find(function (link) {
+        return link.textContent.trim().toUpperCase().includes('SCHEDULE A CALL');
+    });
+    if (!scheduleLink) return;
+
+    var socialLinks = document.createElement('nav');
+    socialLinks.setAttribute('aria-label', 'Social media links');
+    socialLinks.setAttribute('data-header-social-links', 'true');
+    socialLinks.className = 'flex items-center gap-2 max-[520px]:w-full max-[520px]:justify-end';
+    socialLinks.innerHTML =
+        '<a href="https://www.facebook.com/jevmgraphicsdesign/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="flex h-10 w-10 items-center justify-center rounded-full border border-surface-container-high bg-surface-container-low text-on-surface transition-colors hover:border-primary hover:text-primary">' +
+            '<span class="font-bold text-base" aria-hidden="true">f</span>' +
+        '</a>' +
+        '<a href="https://www.linkedin.com/in/jeffrey-celestino/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="flex h-10 w-10 items-center justify-center rounded-full border border-surface-container-high bg-surface-container-low text-on-surface transition-colors hover:border-primary hover:text-primary">' +
+            '<span class="font-bold text-[13px]" aria-hidden="true">in</span>' +
+        '</a>' +
+        '<a href="https://wa.me/639062258979" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" class="flex h-10 w-10 items-center justify-center rounded-full border border-surface-container-high bg-surface-container-low text-on-surface transition-colors hover:border-primary hover:text-primary">' +
+            '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>' +
+        '</a>';
+
+    var headerActions = scheduleLink.parentElement;
+    if (headerActions) {
+        headerActions.classList.add('flex-wrap', 'items-center', 'gap-3');
+        headerActions.appendChild(socialLinks);
+    } else {
+        scheduleLink.insertAdjacentElement('afterend', socialLinks);
+    }
+});
+</script>
+JS;
+    $portfolio = str_replace('</body>', $headerSocialLinksScript . '</body>', $portfolio);
     $portfolio = str_replace('JEVM Brandmark &amp; Complete Logofolio', 'Brandmark &amp; Complete Logofolio', $portfolio);
     $portfolio = str_replace(
         '<span class="">M</span><span class="">T</span><span class="">W</span><span class="">T</span><span class="">F</span><span class="">S</span><span class="">S</span>',
