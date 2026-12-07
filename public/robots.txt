@@ -1,2 +1,3 @@
 User-agent: *
 Disallow:
+Sitemap: https://jeffreycelestino.com/sitemap.xml
