@@ -101,8 +101,38 @@ JS;
         '<meta name="theme-color" content="#111214">';
     $siteUrl = 'https://jeffreycelestino.com';
     $shareImage = $siteUrl . '/android-chrome-512x512.png?v=1';
+    $structuredData = '<script type="application/ld+json">' . json_encode([
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Person',
+                '@id' => $siteUrl . '/#jeffrey-celestino',
+                'name' => 'Jeffrey Celestino',
+                'jobTitle' => 'Lead Graphic Designer',
+                'url' => $siteUrl . '/',
+                'image' => $shareImage,
+                'worksFor' => ['@id' => $siteUrl . '/#jevm-graphics-design'],
+                'sameAs' => [
+                    'https://www.facebook.com/jevmgraphicsdesign/',
+                    'https://www.linkedin.com/in/jeffrey-celestino/',
+                    'https://wa.me/639062258979',
+                ],
+            ],
+            [
+                '@type' => 'ProfessionalService',
+                '@id' => $siteUrl . '/#jevm-graphics-design',
+                'name' => 'JEVM Graphics Design',
+                'url' => $siteUrl . '/',
+                'image' => $shareImage,
+                'description' => 'Branding, marketing graphics, digital design, and video services by Jeffrey Celestino.',
+                'founder' => ['@id' => $siteUrl . '/#jeffrey-celestino'],
+                'areaServed' => 'Worldwide',
+            ],
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
     $socialTags = '<title>Jeffrey Celestino | JEVM Graphics Design</title>' .
         '<link rel="canonical" href="' . $siteUrl . '/">' .
+        '<meta name="robots" content="index,follow">' .
         '<meta name="description" content="Jeffrey Celestino of JEVM Graphics Design creates distinctive branding, marketing graphics, digital design, and video for businesses.">' .
         '<meta property="og:type" content="website">' .
         '<meta property="og:url" content="' . $siteUrl . '/">' .
@@ -114,11 +144,11 @@ JS;
         '<meta property="og:image:width" content="512">' .
         '<meta property="og:image:height" content="512">' .
         '<meta property="og:site_name" content="JEVM Graphics Design">' .
-        '<meta name="twitter:card" content="summary">' .
+        '<meta name="twitter:card" content="summary_large_image">' .
         '<meta name="twitter:title" content="Jeffrey Celestino | JEVM Graphics Design">' .
         '<meta name="twitter:description" content="Distinctive branding, marketing graphics, digital design, and video for businesses ready to look their best.">' .
         '<meta name="twitter:image" content="' . $shareImage . '">';
-    $portfolio = str_replace('</head>', $socialTags . $faviconTags . '</head>', $portfolio);
+    $portfolio = str_replace('</head>', $socialTags . $structuredData . $faviconTags . '</head>', $portfolio);
     $bookingScript = <<<'JS'
 <script>
 document.addEventListener('DOMContentLoaded', function () {
