@@ -101,6 +101,11 @@ JS;
         '<meta name="theme-color" content="#111214">';
     $siteUrl = 'https://jeffreycelestino.com';
     $shareImage = $siteUrl . '/android-chrome-512x512.png?v=1';
+    $analyticsMeasurementId = trim((string) env('GOOGLE_ANALYTICS_ID', ''));
+    $analyticsTags = $analyticsMeasurementId !== ''
+        ? '<script async src="https://www.googletagmanager.com/gtag/js?id=' . e($analyticsMeasurementId) . '"></script>' .
+            '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config",' . json_encode($analyticsMeasurementId, JSON_UNESCAPED_SLASHES) . ',{"anonymize_ip":true});</script>'
+        : '';
     $structuredData = '<script type="application/ld+json">' . json_encode([
         '@context' => 'https://schema.org',
         '@graph' => [
@@ -148,7 +153,7 @@ JS;
         '<meta name="twitter:title" content="Jeffrey Celestino | JEVM Graphics Design">' .
         '<meta name="twitter:description" content="Distinctive branding, marketing graphics, digital design, and video for businesses ready to look their best.">' .
         '<meta name="twitter:image" content="' . $shareImage . '">';
-    $portfolio = str_replace('</head>', $socialTags . $structuredData . $faviconTags . '</head>', $portfolio);
+    $portfolio = str_replace('</head>', $socialTags . $structuredData . $analyticsTags . $faviconTags . '</head>', $portfolio);
     $bookingScript = <<<'JS'
 <script>
 document.addEventListener('DOMContentLoaded', function () {
